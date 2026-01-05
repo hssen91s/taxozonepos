@@ -1,0 +1,27 @@
+name: Build RestaurantPOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore "Taxozone_PRO_stage13_theme/RestaurantPOS/RestaurantPOS.csproj"
+
+      - name: Build Release
+        run: msbuild "Taxozone_PRO_stage13_theme/RestaurantPOS/RestaurantPOS.csproj" /p:Configuration=Release
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: RestaurantPOS-EXE
+          path: Taxozone_PRO_stage13_theme/RestaurantPOS/bin/Release/**
